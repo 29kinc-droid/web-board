@@ -9,7 +9,7 @@ import lombok.*;
 @AllArgsConstructor
 @ToString
 public class PostCreateReq {
-    private String memberId;
+    private Long memberId;
     private String title;
     private String content;
 }
