@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 
 @Slf4j  // log 메시지 출력을 위해서 사용 (롬복이 제공함)
 @RestControllerAdvice   // 모든 @RestController에서 발생한 예외를 공통으로 처리
@@ -39,7 +40,7 @@ public class GlobalExceptionHandler {
     // @Valid 검증 실패 */
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<Map<String, Object>> handlerValidation(MethodArgumentNotValidException e) {
-        String msg = e.getBindingResult().getFieldError().getDefaultMessage();
+        String msg = Objects.requireNonNull(e.getBindingResult().getFieldError()).getDefaultMessage();
         log.error("검증 실패 : {}", msg);
         Map<String, Object> body = new HashMap<>();
         body.put("code", "VALIDATION_FAILED");

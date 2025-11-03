@@ -5,7 +5,6 @@ import com.human.web_board.dao.PostDao;
 import com.human.web_board.dto.PostCreateReq;
 import com.human.web_board.dto.PostRes;
 import com.human.web_board.service.PostService;
-import lombok.AllArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

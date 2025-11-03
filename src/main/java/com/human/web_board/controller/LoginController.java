@@ -20,7 +20,7 @@ public class LoginController {
 
     @GetMapping("/")    // 루트 경로에 대한 페이지 이동, http://localhost:8111
     public String loginPage() {
-        return "login/login";   // resoures/template/login/login.html
+        return "login/login";   // resources/template/login/login.html
     }
 
     @PostMapping("/login")  // 로그인 폼 전송

@@ -1,15 +1,17 @@
 package com.human.web_board.controller;
 
 import com.human.web_board.dto.MemberRes;
-import com.human.web_board.dto.PostRes;
+import com.human.web_board.dto.MemberSignupReq;
 import com.human.web_board.service.MemberService;
 import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import java.util.List;
@@ -31,9 +33,24 @@ public class MemberController {
         model.addAttribute("active", "members");
         return "member/list";
     }
-
+    // 회원 가입 폼 페이지
     @GetMapping("/new")
-    public String signup() {
-        return "member/signup";
+    public String signupForm(Model model) {
+        // model은 화면 정보 공유를 위해서 사용, 회원 정보를 담을 빈 객체를 생성 후 전달
+        model.addAttribute("memberForm", new MemberSignupReq());
+        return "member/new";
+    }
+
+    // 회원 가입 처리
+    @PostMapping("/new")
+    public String signpu(@ModelAttribute MemberSignupReq req, BindingResult bindingResult, Model model) {
+        if (bindingResult.hasErrors()) return "members/new";
+        try {
+            memberService.signup(req);
+        } catch (IllegalArgumentException e) {
+            model.addAttribute("error", e.getMessage());
+            return "members/new";
+        }
+        return "redirect:/";   // 가입이 성공하면 로그인 페이지로 이동
     }
 }

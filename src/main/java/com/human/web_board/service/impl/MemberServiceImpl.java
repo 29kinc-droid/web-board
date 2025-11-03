@@ -52,11 +52,11 @@ public class MemberServiceImpl implements MemberService {
 
     @Override
     public List<MemberRes> list() {
-        List<MemberRes> list = null;
+        List<MemberRes> list;
         try {
             list = memberDao.findAll();
         } catch (DataAccessException e) {
-            log.error("회원 목록 조회 중 DB 예외 발생 : {}", e.getCause());
+            log.error("회원 목록 조회 중 DB 예외 발생 : {}", (e.getCause() == null)?e.getMessage():e.getCause());
             throw new IllegalArgumentException("회원 목록을 조회할 수 없습니다.");
         }
         return list;

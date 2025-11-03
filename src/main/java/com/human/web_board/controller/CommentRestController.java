@@ -3,7 +3,6 @@ package com.human.web_board.controller;
 import com.human.web_board.dto.CommentCreateReq;
 import com.human.web_board.dto.CommentRes;
 import com.human.web_board.service.CommentService;
-import com.human.web_board.service.PostService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
