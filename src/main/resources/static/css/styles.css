@@ -17,10 +17,11 @@ body {
     sans-serif;
   color: var(--text);
   display: block;
+  box-sizing: border-box;
 }
 
 .container {
-  width: min(100%, 1024px);
+  width: min(calc(100% - 40px), 1024px);
   margin: 0 auto;
   padding: 0 20px;
 }
@@ -80,6 +81,7 @@ main.container {
 .page-head h2 {
   margin: 0;
   font-size: 22px;
+  padding: 5px 0px;
 }
 
 /* 카드형 박스 */
@@ -225,11 +227,5 @@ footer {
     display: block;
     overflow-x: auto;
     white-space: nowrap;
-  }
-  .header-inner {
-    height: 60px;
-  }
-  .nav a {
-    margin-left: 10px;
   }
 }

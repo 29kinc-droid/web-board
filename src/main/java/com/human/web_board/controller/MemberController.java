@@ -28,6 +28,7 @@ public class MemberController {
         if (loginMember == null) return "redirect:/";   // 세션이 없으면 로그인 페이지로 이동
         List<MemberRes> list = memberService.list();
         model.addAttribute("members", list);
+        model.addAttribute("active", "members");
         return "member/list";
     }
 
